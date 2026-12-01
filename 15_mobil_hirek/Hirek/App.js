@@ -34,6 +34,8 @@ export default function App() {
                 <View>
                   <Text style={styles.foCim}>{item.title}</Text>
                   <Image source={{uri:item.urlToImage}} style={{width:200,height:200,margin:"auto",marginTop:5,marginBottom:5}}/>
+                  <Text style={styles.rovid}>{item.description}</Text>
+                  <Text style={styles.hosszabb}>{item.content}</Text>
                 </View>}
           
           />
@@ -62,6 +64,21 @@ const styles = StyleSheet.create({
   },
   foCim:{
     color:"white",
-    textAlign:"center"
+    textAlign:"center",
+    fontSize:18
+  },
+  rovid:{
+    color:"#8080ff",
+    textAlign:"justify",
+    margin:5,
+    marginLeft:10,
+    marginRight:10
+  },
+  hosszabb:{
+    color:"#b3b3ff",
+    textAlign:"justify",
+    margin:5,
+    marginLeft:10,
+    marginRight:10
   }
 });
