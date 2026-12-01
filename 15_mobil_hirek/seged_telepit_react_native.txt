@@ -1,0 +1,31 @@
+
+npx create-expo-app@latest JatekMobil --template blank
+
+cd JatekMobil
+
+npx expo start
+
+App.js      (lehetne .jsx is)
+bele:
+
+import { View, Text, Button, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text>Első mobilalkalmazásom!</Text>
+      <Button
+        title="Kattints ide"
+        onPress={() => alert("Szia!")}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});
