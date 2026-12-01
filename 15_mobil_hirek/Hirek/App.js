@@ -1,5 +1,5 @@
 import { useState,useEffect } from 'react';
-import { View, Text, Button, StyleSheet,ActivityIndicator, FlatList,Image } from 'react-native';
+import { View, Text, Button, StyleSheet,ActivityIndicator, FlatList,Image, Linking, TouchableOpacity } from 'react-native';
 
 //https://newsapi.org/v2/top-headlines?country=us&apiKey=3896d67f06394c548239d21610ab6841
 
@@ -36,6 +36,15 @@ export default function App() {
                   <Image source={{uri:item.urlToImage}} style={{width:200,height:200,margin:"auto",marginTop:5,marginBottom:5}}/>
                   <Text style={styles.rovid}>{item.description}</Text>
                   <Text style={styles.hosszabb}>{item.content}</Text>
+                  <Text style={styles.datum}>{item.publishedAt.split("T")[0]} {item.publishedAt.split("T")[1].split("Z")[0]}</Text>
+                  <Text style={styles.forras}>{item.source.name}</Text>
+                  <TouchableOpacity 
+                        style={styles.gomb} 
+                        onPress={()=>Linking.openURL(item.url)}>
+
+                      <Text style={{color:"white"}}>Olvass tovább...</Text>
+
+                  </TouchableOpacity>
                 </View>}
           
           />
@@ -80,5 +89,26 @@ const styles = StyleSheet.create({
     margin:5,
     marginLeft:10,
     marginRight:10
+  },
+  datum:{
+    color:"#5ee155",
+    textAlign:"justify",
+    margin:5,
+    marginLeft:10,
+    marginRight:10
+  },
+  forras:{
+    color:"#e9d224",
+    textAlign:"justify",
+    margin:5,
+    marginLeft:10,
+    marginRight:10,
+    fontSize:20
+  },
+  gomb:{
+    backgroundColor:"blue",
+    alignItems:"center",
+    padding:10,
+    margin:10
   }
 });
