@@ -1,5 +1,5 @@
 import { useState,useEffect } from 'react';
-import { View, Text, Button, StyleSheet,ActivityIndicator, FlatList } from 'react-native';
+import { View, Text, Button, StyleSheet,ActivityIndicator, FlatList,Image } from 'react-native';
 
 //https://newsapi.org/v2/top-headlines?country=us&apiKey=3896d67f06394c548239d21610ab6841
 
@@ -32,8 +32,8 @@ export default function App() {
               keyExtractor={(item,index)=>index.toString()}
               renderItem={({item,index})=> 
                 <View>
-                  <Text >{item.title}</Text>
-                  
+                  <Text style={styles.foCim}>{item.title}</Text>
+                  <Image source={{uri:item.urlToImage}} style={{width:200,height:200,margin:"auto",marginTop:5,marginBottom:5}}/>
                 </View>}
           
           />
@@ -50,11 +50,18 @@ const styles = StyleSheet.create({
     // justifyContent: 'center',
     alignItems: 'center',
     marginTop:40,
+    backgroundColor:"#000066",
+    
 
   },
   cim:{
     color:"blue",
     fontSize:30,
-    fontWeight:"bold"
+    fontWeight:"bold",
+    color:"white"
+  },
+  foCim:{
+    color:"white",
+    textAlign:"center"
   }
 });
