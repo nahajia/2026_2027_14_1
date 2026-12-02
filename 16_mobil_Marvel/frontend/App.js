@@ -11,9 +11,18 @@ export default function App() {
     let bemenet={
       "szam":film_id
     }
-    const response=await fetch(Cim+"/szavazatFelvitel")
+    const response=await fetch(Cim+"/szavazatFelvitel",{
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(bemenet)
+})
     const data=await response.json()
-    
+    if (response.ok)
+      alert("Sikeres szavazás!")
+    else
+      alert("Hiba")
   }
 
   const letoltes=async ()=>{
@@ -30,26 +39,30 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={{fontSize:25,fontStyle:"italic"}}>Marvel filmek</Text>
+      <Text style={{fontSize:25,fontStyle:"italic", textAlign:"center"}}>Marvel filmek</Text>
       
 
     { tolt  ?  
       <ActivityIndicator />
     :
-      <View>
+      <View >
           <FlatList
+            contentContainerStyle={{paddingBottom:100}}
             data={adatok}
+            keyExtractor={(item) => item.film_id.toString()}
             renderItem={({item})=>(
               <View>
                   <Text style={styles.cim}>{item.film_cim}</Text>
                   <Image 
                     source={{uri:Cim+"/kepek/"+item.film_kep}}
-                    style={{width:250,height:250}}
+                    style={{width:250,height:250,margin:"auto"}}
                     />
+                    <View style={{padding:20}}>
                     <Button
                       title={"Szavazás ("+item.film_cim+")"}
                       onPress={() => szavazFelvisz(item.film_id)}
                     />
+                    </View>
                    <View style={{
                         borderColor: "purple",
                         borderWidth: 2,
@@ -71,7 +84,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    
     marginTop:80
   },
   cim:{
@@ -80,5 +93,6 @@ const styles = StyleSheet.create({
     textAlign:"center",
 
 
-  }
+  },
+  
 });
