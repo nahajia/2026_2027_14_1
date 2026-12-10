@@ -50,6 +50,10 @@ const Navbar = () => {
             Nyitólap
           </Link>
 
+          <Link to="/proba" className="link" onClick={() => setMenuOpen(false)}>
+            Próba
+          </Link>
+
           {loggedIn && role === "admin" && (
             <Link to="/admin" className="link" onClick={() => setMenuOpen(false)}>
               Admin

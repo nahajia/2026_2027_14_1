@@ -14,6 +14,8 @@ import Admin from './Admin/Admin';
 //User menük
 import User from './User/User';
 
+import Proba from './Proba/Proba';
+
 const ProtectedRoute = ({ children, role }) => {
   const token = localStorage.getItem("token");
   const userRole = localStorage.getItem("role");
@@ -36,9 +38,10 @@ function App() {
           <Route path="/" element={<Menu1 />} />
          
           <Route path="/menu1" element={<Menu1 />} />
+          <Route path="/proba" element={<Proba />} />
 
 {/* Bejelentkezés*/}
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login />} /> 
           <Route path="/register" element={<Register />} />
 
           <Route 
