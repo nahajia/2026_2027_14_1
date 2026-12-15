@@ -1,0 +1,2 @@
+# zarodoga
+## zarodoga egyéni része
